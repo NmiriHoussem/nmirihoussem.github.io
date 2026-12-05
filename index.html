@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Houssem Nmiri, inside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, a little playful — a personal page that invites you in.
+   IDEA: a microscope dive. You look into his glasses and fall through the layers that make him.
+   PICTURE: his portrait, then one large living scene per layer (wireframe, code, board, room, book).
+   COLOUR and TYPE: his brand, deep navy field, teal light, one orange accent; Inter heavy titles.
+   LAYOUT: one fixed stage driven by scroll, a depth gauge on the side, text left, scene right. */
+:root{color-scheme:dark;--bg:#0b1a33;--bg2:#0f2a55;--ink:#f2f5fa;--mute:#a9b6c9;--teal:#2DD4BF;--orange:#F97316;--card:#13284a;--line:#24406b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#track{height:1000vh}
+#stage{touch-action:pan-y;position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 70% 30%,var(--bg2),var(--bg) 65%)}
+.layer{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:4vw;padding:0 8vw 0 11vw;visibility:hidden;will-change:transform,clip-path,opacity}
+.txt h2{font-size:clamp(32px,4.4vw,56px);line-height:1.05;margin:.2em 0 .35em;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.txt p{font-size:17px;color:var(--mute);max-width:34ch;margin:0 0 18px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--teal);font-size:15px}
+.kick b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(45,212,191,.15);border:1px solid rgba(45,212,191,.5);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);color:#cff7f1}
+.where{font-size:14px;color:var(--mute)}
+.where b{color:var(--ink);font-weight:600}
+.scene{position:relative;height:min(70vh,560px);transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px))}
+</style>
+
+<div id="track"></div>
+<div id="stage">
+
+<!-- HERO -->
+<style>
+#L0{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ph{position:absolute;right:6vw;bottom:0;height:94vh;aspect-ratio:640/941;transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*6px))}
+.ph img{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 85%,transparent),linear-gradient(0deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 85%,transparent),linear-gradient(0deg,transparent 0,#000 14%);mask-composite:intersect}
+.ring{appearance:none;background:none;padding:0;cursor:pointer;z-index:3;position:absolute;left:53.4%;top:28.7%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid var(--teal);box-shadow:0 0 24px var(--teal);animation:pulse 2.2s ease-in-out infinite}
+.ring:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.ring i{position:absolute;left:78px;top:18px;white-space:nowrap;font-style:normal;font-weight:700;font-size:14px;color:var(--teal)}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.55}}
+.hero h1{font-size:clamp(44px,6.2vw,84px);line-height:1;margin:0 0 .25em;font-weight:900;letter-spacing:-.03em}
+.hero .role{font-size:clamp(18px,1.8vw,22px);font-weight:700;color:var(--teal);margin-bottom:14px}
+.hero p{font-size:18px;color:var(--mute);max-width:32ch;margin:0 0 28px}
+.hint{display:inline-flex;align-items:center;gap:12px;font-weight:700}
+.mouse{width:24px;height:38px;border:2px solid var(--ink);border-radius:14px;position:relative}
+.mouse:after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--teal);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+.outro{display:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;color:#0b1a33;background:var(--orange)}
+.btn.ghost{background:none;color:var(--ink);border:2px solid rgba(242,245,250,.35)}
+</style>
+<section class="layer" id="L0">
+  <div class="hero txt" style="position:relative;z-index:2">
+    <div class="intro">
+      <h1>Houssem<br>Nmiri</h1>
+      <div class="role">Product Designer · Scrum Master · Agile Leader</div>
+      <p>There is more than one person behind these glasses. Look inside.</p>
+      <div class="hint"><span class="mouse"></span>Scroll, pinch or tap the lens to zoom in</div>
+    </div>
+    <div class="outro">
+      <h1>All of these,<br>in one team.</h1>
+      <p>Designer, developer, Scrum Master, trainer and author. Let's build products people actually use.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.amazon.com/dp/B0HRV7RS3T" target="_blank" rel="noopener">Read Broken by Sprints</a>
+        <a class="btn ghost" href="#" id="again">Dive again</a>
+      </div>
+      <p class="where" style="margin-top:18px">Find me on LinkedIn: <b>Houcem Nmiri</b></p>
+    </div>
+  </div>
+  <div class="ph" id="ph"><img src="me.jpg" alt="Portrait of Houssem Nmiri"><button class="ring" id="ring" aria-label="Look inside"><i>look inside</i></button></div>
+</section>
+
+<!-- L1 DESIGN -->
+<style>
+.wire{width:100%;height:100%}
+.wire .d{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linecap:round}
+.wire .f{opacity:0}
+</style>
+<section class="layer" id="L1">
+  <div class="txt">
+    <span class="kick"><b>1</b>Layer one</span>
+    <h2>Product Designer</h2>
+    <p>I start from the user, not the last check: research, interfaces and design systems that teams can actually build.</p>
+    <div class="chips"><span>UX research</span><span>UI &amp; interaction</span><span>Design systems</span><span>Accessibility</span></div>
+    <div class="where">At <b>FORVIA</b>, <b>eXo Platform</b>, <b>EXCELLIA</b>, <b>Amaris</b></div>
+  </div>
+  <div class="scene"><svg class="wire" id="wire" viewBox="0 0 560 520" preserveAspectRatio="xMidYMid meet">
+    <rect class="f" x="60" y="20" width="250" height="480" rx="34" fill="#13284a"/>
+    <rect class="f" x="84" y="70" width="202" height="120" rx="14" fill="#2DD4BF" opacity=".9"/>
+    <rect class="f" x="84" y="390" width="202" height="46" rx="12" fill="#F97316"/>
+    <rect class="f" x="340" y="110" width="190" height="300" rx="18" fill="#13284a"/>
+    <rect class="d" x="60" y="20" width="250" height="480" rx="34"/>
+    <rect class="d" x="84" y="70" width="202" height="120" rx="14"/>
+    <path class="d" d="M84 220h150M84 250h202M84 280h120"/>
+    <rect class="d" x="84" y="310" width="96" height="60" rx="10"/><rect class="d" x="190" y="310" width="96" height="60" rx="10"/>
+    <rect class="d" x="84" y="390" width="202" height="46" rx="12"/>
+    <rect class="d" x="340" y="110" width="190" height="300" rx="18"/>
+    <circle class="d" cx="380" cy="160" r="22"/><path class="d" d="M415 152h90M415 172h60M360 220h150M360 250h150M360 280h110"/>
+    <rect class="d" x="360" y="320" width="150" height="60" rx="12"/>
+    <path class="d" d="M310 260 C325 260 325 230 340 230" stroke-dasharray="4 6"/>
+  </svg></div>
+</section>
+
+<!-- L2 CODE -->
+<style>
+.ed{background:#0a1426;border:1px solid var(--line);border-radius:18px;height:100%;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.ed .bar{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ed .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.ed .bar i+i{background:#febc2e}.ed .bar i+i+i{background:#28c840}
+.ed pre{margin:0;padding:22px 24px;font:clamp(13px,1.25vw,17px)/1.75 ui-monospace,Menlo,Consolas,monospace;color:#cfe1f5;white-space:pre-wrap}
+.k{color:#ff8fb1}.s{color:#2DD4BF}.c{color:#6f86a6}.n{color:#F97316}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--teal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+</style>
+<section class="layer" id="L2">
+  <div class="txt">
+    <span class="kick"><b>2</b>Layer two</span>
+    <h2>Developer at heart</h2>
+    <p>I started by coding, so I design what can be built, and I speak the team's language.</p>
+    <div class="chips"><span>Front-end</span><span>Full-stack</span><span>Odoo ERP</span><span>Web &amp; mobile</span></div>
+    <div class="where">Writing code since <b>2011</b></div>
+  </div>
+  <div class="scene"><div class="ed"><div class="bar"><i></i><i></i><i></i></div><pre id="code"></pre></div></div>
+</section>
+
+<!-- L3 SCRUM -->
+<style>
+.board{position:relative;height:100%;background:#eef2f7;border-radius:18px;box-shadow:0 40px 80px rgba(0,0,0,.45);padding:18px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:100%}
+.col{border-left:1px solid #cfd8e4;padding:0 6px}.col:first-child{border:0}
+.col h4{margin:0 0 10px;font-size:13px;color:#405070;font-weight:800}
+.col.v h4{color:#0f9f8e}
+.st{position:absolute;width:calc((100% - 36px - 30px)/4 - 12px);height:min(54px,7vh);border-radius:9px;box-shadow:0 6px 14px rgba(0,0,0,.15);padding:10px}
+.st:before,.st:after{content:'';display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.75);width:80%}
+.st:after{margin-top:7px;width:55%}
+</style>
+<section class="layer" id="L3">
+  <div class="txt">
+    <span class="kick"><b>3</b>Layer three</span>
+    <h2>Scrum Master &amp; Agile Leader</h2>
+    <p>Discovery and delivery working together, not against each other. And “done” is not the finish line: validated by users is.</p>
+    <div class="chips"><span>Certified Agile Leader</span><span>Scrum Master</span><span>SAFe facilitation</span></div>
+    <div class="where">A good leader is first a <b>good listener</b></div>
+  </div>
+  <div class="scene"><div class="board" id="board"><div class="cols">
+    <div class="col"><h4>To do</h4></div><div class="col"><h4>Doing</h4></div><div class="col"><h4>Done</h4></div><div class="col v"><h4>Validated ✓</h4></div>
+  </div></div></div>
+</section>
+
+<!-- L4 TRAINER -->
+<style>
+.room{width:100%;height:100%}
+.live{position:absolute;right:6%;top:4%;display:flex;align-items:center;gap:8px;background:#e11d2e;color:#fff;font-weight:900;letter-spacing:1px;padding:6px 12px;border-radius:8px;font-size:14px}
+.live:before{content:'';width:10px;height:10px;border-radius:50%;background:#fff}
+</style>
+<section class="layer" id="L4">
+  <div class="txt">
+    <span class="kick"><b>4</b>Layer four</span>
+    <h2>Trainer &amp; mentor</h2>
+    <p>I teach the why of Agile, Scrum and UX, and I share free trainings and exam prep to help others grow.</p>
+    <div class="chips"><span>Workshops</span><span>LinkedIn Lives</span><span>Exam prep</span><span>Mentoring</span></div>
+    <div class="where">Learning programs at <b>GOMYCODE</b>, lives with the <b>Agile UX Board</b></div>
+  </div>
+  <div class="scene"><span class="live">LIVE</span><svg class="room" id="room" viewBox="-260 -240 520 480"></svg></div>
+</section>
+
+<!-- L5 AUTHOR -->
+<style>
+.bk{position:absolute;left:50%;top:50%;height:94%;aspect-ratio:700/1120;transform:translate(-50%,-50%) perspective(1200px) rotateY(calc(var(--mx,0)*-14deg - 8deg)) rotateX(calc(var(--my,0)*8deg));border-radius:6px 14px 14px 6px;box-shadow:30px 40px 80px rgba(0,0,0,.55),inset 6px 0 0 rgba(255,255,255,.15);background:url(cover.jpg) center/cover}
+</style>
+<section class="layer" id="L5">
+  <div class="txt">
+    <span class="kick"><b>5</b>Layer five</span>
+    <h2>Author</h2>
+    <p><b style="color:var(--ink)">Broken by Sprints</b>: why UX fails in Scrum and how product teams fix it. Plus the <b style="color:var(--ink)">UX Research First-Hand Guide</b>.</p>
+    <div class="btns"><a class="btn" href="https://www.amazon.com/dp/B0HRV7RS3T" target="_blank" rel="noopener">See it on Amazon</a></div>
+  </div>
+  <div class="scene"><div class="bk" role="img" aria-label="Cover of Broken by Sprints"></div></div>
+</section>
+
+<!-- DEPTH GAUGE -->
+<style>
+.gauge{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:10}
+.gauge button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:32px;font-size:13px;color:var(--mute)}
+.gauge button i{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute);transition:.25s}
+.gauge button span{opacity:0;transition:.25s}
+.gauge:hover span,.gauge button.on span{opacity:1}
+.gauge button.on{color:var(--ink);font-weight:700}
+.gauge button.on i{background:var(--teal);border-color:var(--teal);box-shadow:0 0 12px var(--teal)}
+.gauge button:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
+.depth{position:absolute;right:24px;bottom:20px;font-size:13px;color:var(--mute);z-index:10}
+@media(max-width:1280px){.gauge span{display:none!important}}
+@media(max-width:820px){
+ .layer{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;padding:4vh 6vw 9vh;gap:3vh}
+ .scene{height:clamp(240px,42vh,520px)}.txt p{font-size:15px;margin-bottom:8px}.chips{display:none}
+ #L0{grid-template-columns:1fr;grid-template-rows:1fr;align-content:stretch;padding-bottom:9vh}
+ #L0 .hero{align-self:end;background:linear-gradient(0deg,var(--bg) 60%,transparent);margin:0 -6vw;padding:12vh 6vw 0}
+ .ph{left:calc(50% - 23.8vh);right:auto;height:70vh;top:0;bottom:auto}
+ .hero p{font-size:16px;margin-bottom:14px}
+ .gauge{left:50%;top:auto;bottom:18px;transform:translateX(-50%);flex-direction:row;gap:4px}
+ .gauge button{min-height:32px;min-width:28px;justify-content:center}
+ .depth{display:none}.ring i{display:none}
+}
+</style>
+<nav class="gauge" id="gauge" aria-label="Layers"></nav>
+<div class="depth" id="depth">depth 0%</div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const L=[0,1,2,3,4,5].map(i=>$('#L'+i));
+const B=[0,.11,.26,.41,.56,.71,.86,1];   // segment starts
+const TW=.07;                              // transition width
+const names=['Surface','Product Designer','Developer','Scrum Master','Trainer','Author','Together'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* gauge */
+const g=$('#gauge');
+g.innerHTML=names.map((n,i)=>`<button data-i="${i}" aria-label="${n}"><i></i><span>${n}</span></button>`).join('');
+const maxScroll=()=>document.documentElement.scrollHeight-innerHeight;
+const goTo=i=>scrollTo({top:(i===6?.93:B[i]+(i?TW+.02:0))*maxScroll(),behavior:reduce?'auto':'smooth'});
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)});
+$('#again').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* focal points: where each layer zooms into */
+function focal(i){
+  if(i===0){const r=$('#ph').getBoundingClientRect(),h=$('#ph').offsetHeight,w=$('#ph').offsetWidth;
+    const s=L[0].style.transform; // measure without transform
+    const ph=$('#ph');let x=ph.offsetLeft+w*.534,y=ph.offsetTop+h*.287;return [x,y]}
+  const sc=L[i].querySelector('.scene');return [sc.offsetLeft+sc.offsetWidth*(i===1?.33:i===3?.88:.5),sc.offsetTop+sc.offsetHeight*(i===1?.25:.5)];
+}
+
+/* code layer content */
+const CODE=[['c','// how I build products'],['k','const ','product = ','n','discover','(users)'],['','  .then(','n','validate',')'],['','  .then(','n','design',')'],['','  .then(','n','build',');'],[''],['c','// done is not the finish line'],['k','if ','(!usedBy(realUsers)) ','n','iterate','();'],[''],['k','export default ','s','"outcomes over output"',';']];
+const codeHTML=CODE.map(l=>{let o='',cls='';for(const p of l){if(['c','k','s','n',''].includes(p)&&p.length<2){cls=p;continue}o+=cls?`<span class="${cls}">${p}</span>`:p;cls=''}return o}).join('\n');
+const codeText=CODE.map(l=>l.filter(p=>p.length>1||!['c','k','s','n',''].includes(p)).join('')).join('\n');
+const pre=$('#code');
+function typeCode(t){
+  const n=Math.round(codeText.length*t);let shown=0,out='';
+  // walk the HTML, counting only text characters
+  const tmp=document.createElement('div');tmp.innerHTML=codeHTML;
+  (function walk(node){for(const ch of [...node.childNodes]){if(shown>=n){ch.remove();continue}
+    if(ch.nodeType===3){const left=n-shown;if(ch.data.length>left){ch.data=ch.data.slice(0,left)}shown+=ch.data.length}else walk(ch)}})(tmp);
+  pre.innerHTML=tmp.innerHTML+'<span class="caret"></span>';
+}
+
+/* scrum board stickies */
+const board=$('#board');
+const COLS=['#FACC15','#38BDF8','#F472B6','#A78BFA','#4ADE80','#FB923C'];
+const stick=COLS.map((c,i)=>{const d=document.createElement('div');d.className='st';d.style.background=c;board.appendChild(d);return d});
+function moveStickies(t){
+  const W=board.clientWidth-36,cw=W/4;
+  stick.forEach((d,i)=>{
+    const start=i*.09, prog=clamp((t-start)/.55)*3;            // 0..3 columns travelled
+    const col=Math.min(3,prog), rh=Math.min(66,(board.clientHeight-70)/6);
+    const x=18+col*cw+6, y=50+i*rh+(Math.sin(prog*Math.PI)*-8);
+    d.style.transform=`translate(${x}px,${y}px) rotate(${(i%2?1:-1)*1.5}deg)`;d.style.left='0';d.style.top='0';
+  });
+}
+
+/* trainer room */
+const room=$('#room');
+const P=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2-Math.PI/2,r=i%2?190:150;return [Math.cos(a)*r,Math.sin(a)*r*.82]});
+room.innerHTML=P.map(([x,y],i)=>`<line class="ln" x1="0" y1="0" x2="${x}" y2="${y}" stroke="#2DD4BF" stroke-width="2" opacity="0"/>`).join('')+
+ P.map(([x,y],i)=>`<g class="pp" transform="translate(${x} ${y})" opacity="0"><circle r="22" fill="#13284a" stroke="#2DD4BF" stroke-width="2"/><circle cy="-6" r="7" fill="#cfe1f5"/><path d="M-11 12a11 9 0 0 1 22 0" fill="#cfe1f5"/></g>`).join('')+
+ `<circle r="58" fill="#F97316"/><circle cy="-14" r="17" fill="#0b1a33"/><path d="M-27 30a27 22 0 0 1 54 0" fill="#0b1a33"/>`;
+const lns=[...room.querySelectorAll('.ln')],pps=[...room.querySelectorAll('.pp')];
+function fillRoom(t){P.forEach((_,i)=>{const k=clamp(t*1.6-i*.06);pps[i].setAttribute('opacity',k);lns[i].setAttribute('opacity',clamp(t*1.6-i*.06-.2)*.6)})}
+
+/* wireframe */
+const wd=[...document.querySelectorAll('#wire .d')],wf=[...document.querySelectorAll('#wire .f')];
+wd.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.dataset.l=l});
+function drawWire(t){wd.forEach((p,i)=>{const k=clamp(t*1.8-i*.04);p.style.strokeDashoffset=p.dataset.l*(1-k)});wf.forEach(f=>f.style.opacity=clamp((t-.55)*2.4)*(f.getAttribute('opacity')||1))}
+
+/* main frame */
+let last=-1;
+function frame(){
+  const p=clamp(scrollY/maxScroll());
+  if(p===last)return;last=p;
+  const vis=[];
+  for(let i=0;i<6;i++){const s=L[i].style;s.visibility='hidden';s.clipPath='none';s.transform='none';s.opacity=1}
+  // entering / exiting between layers
+  for(let i=0;i<6;i++){
+    const inStart=B[i],inEnd=B[i+1]+TW;
+    if(i===0? p<B[1]+TW : (p>=B[i]&&p<inEnd)){
+      const s=L[i].style;s.visibility='visible';
+      if(i>0){const e=ease(clamp((p-B[i])/TW)),[fx,fy]=focal(i-1);
+        if(e<1){s.clipPath=reduce?'none':`circle(${e*150}vmax at ${fx}px ${fy}px)`;if(reduce)s.opacity=e}
+        s.transform=reduce?'none':`scale(${.8+.2*e})`;s.transformOrigin=`${fx}px ${fy}px`}
+      const ne=i<5?ease(clamp((p-B[i+1])/TW)):0;
+      if(ne>0&&i<5){const [fx,fy]=focal(i);s.transformOrigin=`${fx}px ${fy}px`;
+        s.transform=reduce?'none':`scale(${1+ne*(i===0?9:5)})`;s.opacity=1-clamp((ne-.6)/.4)}
+    }
+  }
+  // outro: book shrinks, face zooms back out of the lens
+  const o=ease(clamp((p-B[6])/.09));
+  if(p>=B[6]){const s5=L[5].style;s5.visibility=o<1?'visible':'hidden';s5.transformOrigin='50% 50%';s5.transform=`scale(${1-o*.85})`;s5.opacity=1-o;
+    const s0=L[0].style,[fx,fy]=focal(0);s0.visibility='visible';s0.clipPath='none';s0.transformOrigin=`${fx}px ${fy}px`;s0.transform=reduce?'none':`scale(${1+(1-o)*9})`;s0.opacity=o}
+  const outro=p>=B[6];
+  $('.intro').style.display=outro?'none':'';$('.outro').style.display=outro?'block':'none';$('#ring').style.display=(outro||p>B[1])?'none':'';
+  // inner animations
+  const lt=i=>clamp((p-B[i]-TW*.6)/(B[i+1]-B[i]-TW*.4));
+  drawWire(lt(1));typeCode(lt(2));moveStickies(lt(3));fillRoom(lt(4));
+  // gauge + depth
+  let a=0;for(let i=0;i<7;i++)if(p>=B[i]+(i?TW*.5:0))a=i;
+  g.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===a));
+  $('#depth').textContent=`depth ${Math.round(p*100)}%`;
+}
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+addEventListener('resize',()=>{last=-1;frame()});
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let a=[...g.querySelectorAll('button')].findIndex(b=>b.classList.contains('on'));goTo(clamp(a+(e.key==='ArrowDown'?1:-1),0,6))}});
+/* cursor parallax */
+const st=$('#stage');
+addEventListener('pointermove',e=>{if(reduce)return;st.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));st.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
+addEventListener('load',()=>{last=-1;frame()});
+/* the lens is a door: click it, pinch it or ctrl+wheel to dive */
+$('#ring').addEventListener('click',()=>goTo(1));
+addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();scrollBy(0,-e.deltaY*14)}},{passive:false});
+let d0=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+addEventListener('touchstart',e=>{if(e.touches.length===2)d0=dist(e.touches)},{passive:true});
+addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){e.preventDefault();const d=dist(e.touches);scrollBy(0,(d-d0)*7);d0=d}},{passive:false});
+addEventListener('touchend',()=>{d0=null});
+['gesturestart','gesturechange'].forEach(t=>addEventListener(t,e=>e.preventDefault(),{passive:false}));
+frame();
+}
+</script>
+</body>
+</html>
